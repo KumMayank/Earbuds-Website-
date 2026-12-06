@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pearl: #F5F3ED;
+  --color-charcoal: #171918;
+  --color-mint: #B9DCCD;
+  --color-silver: #C9CBC7;
+  --color-soft-gray: #E8E8E4;
+  --font-display: "Manrope", "Space Grotesk", sans-serif;
+  --font-mono-label: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #171918;
+    color: #F5F3ED;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #171918;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 203, 199, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(185, 220, 205, 0.5);
+}
+
+/* Editorial hairlines and glass utilities */
+.glass-dark {
+  background: rgba(23, 25, 24, 0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(245, 243, 237, 0.1);
+}
+
+.glass-light {
+  background: rgba(245, 243, 237, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(23, 25, 24, 0.08);
+}
+
+/* Subtle noise grain overlay for studio film atmosphere */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
